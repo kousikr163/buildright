@@ -1,0 +1,29 @@
+{
+  "materials": [
+    {
+      "name": "Cement (bags)",
+      "rate": 420,
+      "per_sqft": 0.4
+    },
+    {
+      "name": "Steel (Tons)",
+      "rate": 65000,
+      "per_sqft": 0.004
+    },
+    {
+      "name": "Bricks (nos)",
+      "rate": 8,
+      "per_sqft": 7
+    },
+    {
+      "name": "Sand (Tons)",
+      "rate": 2000,
+      "per_sqft": 0.034
+    },
+    {
+      "name": "Gravel (Tons)",
+      "rate": 1000,
+      "per_sqft": 0.067
+    }
+  ]
+}

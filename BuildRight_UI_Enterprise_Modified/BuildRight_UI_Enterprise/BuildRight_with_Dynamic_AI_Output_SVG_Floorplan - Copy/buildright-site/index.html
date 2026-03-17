@@ -1,0 +1,605 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuildRight</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body,html{margin:0;padding:0;font-family:Segoe UI, sans-serif;}
+    .navbar{display:flex;justify-content:space-between;align-items:center;padding:18px 60px;background:white;box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+    .navbar .logo{font-size:22px;font-weight:700;}
+    .navbar nav a{margin:0 18px;text-decoration:none;color:#374151;font-weight:500;}
+    .dashboard-btn{padding:10px 20px;background:#1628cd;color:white;border:none;border-radius:8px;cursor:pointer;font-weight:600;}
+    .hero{
+  height:90vh;
+  background:
+    linear-gradient(rgba(248, 228, 228, 0.55), rgba(218, 205, 205, 0.55)),
+    url("images/bg-home.jpeg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  position:relative;
+}
+    .overlay{height:100%;width:100%;background:rgba(0,0,0,0.55);color:#000000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;}
+    h1{font-size:56px;margin-bottom:20px;}
+    p{font-size:20px;max-width:700px;margin-bottom:30px;}
+    .search-box{display:flex;width:600px;max-width:90%;background:white;border-radius:12px;overflow:hidden;margin-bottom:25px;}
+    .search-box input{flex:1;padding:15px;border:none;outline:none;font-size:16px;}
+    .search-box button{padding:15px 30px;background:#1628cd;color:white;border:none;cursor:pointer;}
+    .cta{display:flex;gap:20px;}
+    .cta button{padding:14px 28px;border-radius:8px;font-weight:600;cursor:pointer;}
+    .primary{background:white;color:#166534;border:none;}
+    .secondary{background:transparent;color:white;border:2px solid white;}
+    .hamburger{
+  font-size:22px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  color:#111827;
+}
+.hamburger-menu{
+  display:none;
+  position:absolute;
+  top:70px;
+  left:20px;
+  background:#ffffff;
+  padding:16px 20px;
+  border-radius:10px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  flex-direction:column;
+  gap:14px;
+  z-index:1000;
+}
+
+.hamburger-menu a{
+  text-decoration:none;
+  color:#111827;
+  font-weight:500;
+}
+
+.social-icons{
+  display:flex;
+  gap:12px;
+  margin-top:10px;
+}
+
+.social-icons img{
+  width:20px;
+  height:20px;
+}
+.homepage-slideshow{
+  padding:60px 0;
+  background:#f5f7fb;
+  display:flex;
+  justify-content:center;
+}
+
+.slideshow{
+  width:85%;
+  max-width:1100px;
+  height:360px;
+  position:relative;
+  overflow:hidden;
+  border-radius:16px;
+  box-shadow:0 25px 45px rgba(0,0,0,0.2);
+}
+
+.slideshow .slide{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+
+.slideshow .slide.active{
+  opacity:1;
+}
+.slideshow-dots{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top:14px;
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  background:#cbd5e1;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+.dot.active{
+  background:#4f46e5;
+}
+
+.pause-btn{
+  position:absolute;
+  bottom:15px;
+  right:15px;
+  background:rgba(0,0,0,0.6);
+  color:white;
+  border:none;
+  border-radius:50%;
+  width:36px;
+  height:36px;
+  cursor:pointer;
+  font-size:14px;
+}
+.arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(0,0,0,0.6);
+  color:white;
+  border:none;
+  border-radius:50%;
+  width:38px;
+  height:38px;
+  cursor:pointer;
+  font-size:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.left-arrow{
+  left:15px;
+}
+
+.right-arrow{
+  right:15px;
+}
+.site-footer{
+  background:linear-gradient(135deg, #0f172a, #020617);
+  color:#cbd5e1;
+  padding:60px 80px 30px;
+}
+
+.footer-content{
+  display:flex;
+  justify-content:space-between;
+  gap:60px;
+  flex-wrap:wrap;
+}
+
+.footer-left{
+  max-width:420px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:16px;
+}
+
+.logo-circle{
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  background:linear-gradient(135deg, #22c55e, #3b82f6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  font-weight:bold;
+  color:white;
+}
+
+.brand h3{
+  margin:0;
+  color:white;
+}
+
+.brand span{
+  font-size:14px;
+  color:#94a3b8;
+}
+
+.footer-desc{
+  font-size:15px;
+  line-height:1.6;
+  color:#94a3b8;
+}
+
+.footer-links,
+.footer-contact{
+  min-width:180px;
+}
+
+.footer-links h4,
+.footer-contact h4{
+  color:white;
+  margin-bottom:14px;
+}
+
+.footer-links a{
+  display:block;
+  color:#94a3b8;
+  text-decoration:none;
+  margin-bottom:10px;
+}
+
+.footer-links a:hover{
+  color:white;
+}
+
+.footer-contact p{
+  margin:0 0 10px;
+  color:#94a3b8;
+}
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.08);
+  margin-top:40px;
+  padding-top:20px;
+  text-align:center;
+  font-size:14px;
+  color:#94a3b8;
+}
+.progress-steps{
+  background:#f8fafc;
+  padding:80px 60px;
+  text-align:center;
+}
+
+.progress-steps h2{
+  font-size:36px;
+  margin-bottom:10px;
+  color:#0f172a;
+}
+
+.progress-steps .subtitle{
+  font-size:18px;
+  color:#64748b;
+  margin-bottom:60px;
+}
+
+.steps-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:50px;
+}
+
+.step{
+  max-width:320px;
+  margin:0 auto;
+}
+
+.step-circle{
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-size:22px;
+  font-weight:bold;
+  margin:0 auto 20px;
+}
+
+.step-circle.green{
+  background:linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+.step-circle.blue{
+  background:linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+.step-circle.teal{
+  background:linear-gradient(135deg, #14b8a6, #0d9488);
+}
+
+.step h4{
+  font-size:20px;
+  margin-bottom:10px;
+  color:#0f172a;
+}
+
+.step p{
+  font-size:15px;
+  line-height:1.6;
+  color:#64748b;
+}
+.steps-grid.with-arrows{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.arrow-between{
+  font-size:28px;
+  font-weight:bold;
+  color:#94a3b8;
+  margin-top:22px;
+}
+
+/* Mobile fallback */
+@media (max-width: 900px){
+  .arrow-between{
+    display:none;
+  }
+}
+/* Brand logo in header */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.brand-logo{
+  height:48px;        /* increased from 36px */
+  width:auto;
+}
+
+.brand-name{
+  font-size:22px;     /* increased from 18px */
+  font-weight:600;
+  color:#0f172a;
+}
+.brand{
+  gap:14px;           /* more breathing space */
+}
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div style="display:flex;align-items:center;gap:14px;">
+  <button class="hamburger" onclick="toggleMenu()">☰ </button>
+  <div class="brand">
+  <img src="images/logo.jpeg" alt="BuildRight Logo" class="brand-logo">
+  
+</div>
+</div>
+  <nav>
+  <button class="dashboard-btn" onclick="goToDashboard()">Login/Sign Up</button>
+</nav>
+<div class="hamburger-menu" id="hamburgerMenu">
+  <a href="#" onclick="goHome()">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="projects.html">Our Projects</a>
+  <a href="contact.html">Contact Us</a>
+
+  <div class="social-icons">
+    <a href="#"><img src="icons/facebook.png"></a>
+    <a href="#"><img src="icons/twitter.png"></a>
+    <a href="#"><img src="icons/linkedin.png"></a>
+  </div>
+</div>
+</header>
+
+<section class="hero">
+  <div class="overlay">
+    <h1>Your Ultimate Construction Platform</h1>
+    <p>Discover, manage and track construction projects across the country. Connect with teams and deliver excellence.</p>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search projects, locations..." />
+      <button>Search</button>
+    </div>
+
+    <div class="cta">
+      <button class="secondary" onclick="goToSignup()">Get Started</button>
+    </div>
+  </div>
+</section>
+<!-- Progress Stages Section -->
+<!-- Slideshow Section (Below Get Started) -->
+<section class="homepage-slideshow">
+  <div class="slideshow">
+
+  <img src="images/image1.jpeg" class="slide active" alt="Site engineers surveying">
+
+  <img src="images/image2.jpeg" class="slide" alt="Architectural drawings">
+
+  <img src="images/image3.jpeg" class="slide" alt="Foundation excavation site">
+
+  <img src="images/image4.jpeg" class="slide" alt="Construction machinery on site">
+
+  <img src="images/image5.png" class="slide" alt="Project handover">
+
+<button class="pause-btn" onclick="togglePause()">❚❚</button>
+  <!-- Navigation Arrows -->
+<button class="arrow left-arrow" onclick="prevSlide()">❮</button>
+<button class="arrow right-arrow" onclick="nextSlideManual()">❯</button>
+</div>
+
+<!-- Dots -->
+<div class="slideshow-dots">
+  <span class="dot active"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+</div>
+</section>
+<section class="progress-steps">
+  <h2>Monitor your stage of progress</h2>
+  
+
+  <div class="steps-grid with-arrows">
+
+  <div class="step">
+    <div class="step-circle green">1</div>
+    <h4>Initiation</h4>
+    <p>Identifying the project need, selecting site, checking feasibility, and defining objectives.</p>
+  </div>
+
+  <div class="arrow-between">→</div>
+
+  <div class="step">
+    <div class="step-circle blue">2</div>
+    <h4>Planning</h4>
+    <p>Preparing drawings, estimates, schedule, resource planning, and obtaining approvals.</p>
+  </div>
+
+  <div class="arrow-between">→</div>
+
+  <div class="step">
+    <div class="step-circle teal">3</div>
+    <h4>Execution</h4>
+    <p>Actual construction work such as foundation, structure, brickwork, services, and finishing.</p>
+  </div>
+
+  <div class="arrow-between">→</div>
+
+  <div class="step">
+    <div class="step-circle green">4</div>
+    <h4>Monitoring & Controlling</h4>
+    <p>Checking quality, cost, safety, and progress to ensure work follows the plan.</p>
+  </div>
+  <div class="arrow-between">→</div>
+  <div class="step">
+    <div class="step-circle blue">5</div>
+    <h4> Closure</h4>
+    <p>Final inspection, completion certificate, final payments, and handover of the building to the client.</p>
+  </div>
+
+
+</div>
+</section>
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-content">
+
+    <div class="footer-left">
+      <div class="brand">
+        <div class="logo-circle">B</div>
+        <div>
+          <h3>BuildRight</h3>
+          <span>Project Management Platform</span>
+        </div>
+      </div>
+
+      <p class="footer-desc">
+        Your all-in-one platform for planning, managing, and tracking construction
+        and infrastructure projects. Collaborate with teams, monitor progress,
+        and deliver projects efficiently and on time.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="#">Home</a>
+      <a href="#">About Us</a>
+      <a href="#">Our Projects</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact Us</h4>
+      <p>support@buildright.com</p>
+      <p>+91 91xxxxxxxx</p>
+      <p>Bangalore, India</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2024 BuildRight. All rights reserved.
+  </div>
+</footer>
+<div id="accountCreatedMsg" style="
+  display:none;
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#16a34a;
+  color:white;
+  padding:10px 18px;
+  border-radius:8px;
+  font-size:14px;
+  z-index:9999;
+">
+  Account created successfully
+</div>
+
+<script>
+function goToDashboard(){
+  window.location.href = "dashboard.html";
+}
+
+function toggleMenu(){
+  const menu = document.getElementById("hamburgerMenu");
+  menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+}
+const params = new URLSearchParams(window.location.search);
+if(params.get("created") === "true"){
+  const msg = document.getElementById("accountCreatedMsg");
+  msg.style.display = "block";
+
+  setTimeout(() => {
+    msg.style.display = "none";
+  }, 5000);
+}
+
+function loginWithGoogle(){
+  window.open(
+    "https://accounts.google.com/signin/v2/identifier?service=accountsettings&continue=https%3A%2F%2Fmyaccount.google.com%2F&flowName=GlifWebSignIn&flowEntry=ServiceLogin",
+    "_blank",
+    "width=500,height=600"
+  );
+}
+function goHome(){
+  // Reloads homepage so slideshow & hero are visible
+  window.location.href = "index.html";
+}
+</script>
+<script>
+let currentIndex = 0;
+let paused = false;
+
+const slides = document.querySelectorAll(".slideshow .slide");
+const dots = document.querySelectorAll(".dot");
+
+function showSlide(index){
+  slides.forEach((s, i) => {
+    s.classList.toggle("active", i === index);
+    dots[i].classList.toggle("active", i === index);
+  });
+}
+
+let slider = setInterval(nextSlide, 3500);
+
+function nextSlide(){
+  if(paused) return;
+  currentIndex = (currentIndex + 1) % slides.length;
+  showSlide(currentIndex);
+}
+
+function togglePause(){
+  paused = !paused;
+  document.querySelector(".pause-btn").textContent = paused ? "▶" : "❚❚";
+}
+function nextSlideManual(){
+  paused = true;
+  document.querySelector(".pause-btn").textContent = "▶";
+  currentIndex = (currentIndex + 1) % slides.length;
+  showSlide(currentIndex);
+}
+
+function prevSlide(){
+  paused = true;
+  document.querySelector(".pause-btn").textContent = "▶";
+  currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+  showSlide(currentIndex);
+}
+
+function goToSignup(){
+  window.location.href = "signup.html";
+}
+</script>
+</body>
+</html>

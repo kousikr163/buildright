@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sign Up</title>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f4f6fb;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      margin:0;
+    }
+
+    .signup-card{
+      background:#fff;
+      padding:30px;
+      border-radius:12px;
+      width:360px;
+      box-shadow:0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .signup-card h2{
+      text-align:center;
+      margin-bottom:20px;
+      color:#4f46e5;
+    }
+
+    .signup-card input{
+      width:100%;
+      padding:10px 12px;
+      margin-bottom:14px;
+      border-radius:8px;
+      border:1px solid #ccc;
+      font-size:14px;
+    }
+
+    .whatsapp{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:14px;
+      margin-bottom:20px;
+    }
+
+    .signup-card button{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:8px;
+      background:#4f46e5;
+      color:#fff;
+      font-size:15px;
+      cursor:pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="signup-card">
+    <h2>Sign Up</h2>
+
+    <input type="text" placeholder="Full Name" />
+    <input type="text" placeholder="Username" />
+    <input type="email" placeholder="Email ID" />
+    <input type="tel" placeholder="Phone Number" />
+
+    <div class="whatsapp">
+      <input type="checkbox" id="whatsapp" />
+      <label for="whatsapp">Enable WhatsApp messaging</label>
+    </div>
+
+    <button onclick="createAccount()">Create Account</button>
+  </div>
+<script>
+function createAccount(){
+  window.location.href = "index.html?created=true";
+}
+</script>   
+</body>
+</html>

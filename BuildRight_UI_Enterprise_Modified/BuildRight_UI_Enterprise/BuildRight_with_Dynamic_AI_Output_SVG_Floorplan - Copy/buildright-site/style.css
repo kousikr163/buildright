@@ -1,0 +1,355 @@
+
+body{font-family:Arial;background:#f5f7fb;padding:20px}
+.card{background:#fff;padding:15px;border-radius:8px;margin-bottom:10px}
+.form input,.form select,.form button{padding:6px;margin:4px}
+table{border-collapse:collapse;width:100%;margin-top:10px}
+th,td{border:1px solid #ccc;padding:6px}
+canvas{border:1px solid #ccc;margin-top:10px}
+
+.roomBox{border:1px solid #ccc;padding:8px;margin:5px}
+.roomRow{display:flex;justify-content:space-between;margin:3px 0}
+.roomRow{
+  display:grid;
+  grid-template-columns: 1fr 30px 30px 30px;
+  align-items:center;
+  gap:8px;
+  margin:6px 0;
+}
+
+.roomRow button{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+}
+
+#aiProcesses ul {
+  margin-top: 8px;
+  padding-left: 18px;
+}
+
+#aiProcesses li {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.contractor-box{
+  background:#e6b3f3;
+  border-radius:10px;
+  padding:12px;
+  margin-bottom:15px;
+  cursor:pointer;
+  border:3px solid transparent;
+}
+
+.contractor-box.selected{
+  border-color:#3cffb4;
+}
+
+.contractor-box.disabled{
+  opacity:0.4;
+  pointer-events:none;
+}
+
+.contractor-title{
+  font-weight:bold;
+  background:#cfff8f;
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:6px;
+  margin-bottom:8px;
+}
+
+.category-btn{
+  display:block;
+  width:100%;
+  margin:5px 0;
+  background:#fff;
+  border:none;
+  padding:6px;
+  text-align:left;
+  cursor:pointer;
+}
+
+.dropdown{
+  display:none;
+  background:#fff;
+  margin-bottom:8px;
+  padding:6px;
+  border-radius:5px;
+}
+
+.dropdown div{
+  padding:4px;
+  cursor:pointer;
+}
+
+.dropdown div:hover{
+  background:#eee;
+}
+
+.contractors-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+}
+
+.contractor-box{
+  border:2px solid #ccc;
+  padding:10px;
+  border-radius:8px;
+  cursor:pointer;
+  background:#fafafa;
+}
+
+.contractor-box.selected{
+  border-color:#6b3df5;
+  box-shadow:0 0 8px rgba(107,61,245,0.4);
+}
+
+.contractor-title{
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.category{
+  background:#7b3fe4;
+  color:#fff;
+  padding:6px;
+  margin-top:6px;
+  border-radius:4px;
+  cursor:pointer;
+}
+
+.dropdown{
+  display:none;
+  background:#fff;
+  border:1px solid #ccc;
+  padding:6px;
+}
+
+.dropdown div{
+  padding:4px;
+  cursor:pointer;
+}
+
+.dropdown div:hover{
+  background:#eee;
+}
+
+details {
+  margin-bottom: 10px;
+}
+
+details button {
+  margin: 6px 0;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+details ul {
+  margin-top: 6px;
+}
+
+details li {
+  margin-bottom: 4px;
+}
+
+.contractorCard {
+  border: 2px solid #9b59b6;
+  padding: 12px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: #faf7ff;
+}
+
+details {
+  margin-bottom: 10px;
+}
+
+details summary {
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+details button {
+  margin: 6px 0;
+  padding: 4px 10px;
+  font-size: 12px;
+  background: #9b59b6;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+details ul {
+  margin-top: 6px;
+  padding-left: 18px;
+}
+
+details li {
+  margin-bottom: 4px;
+}
+
+
+/* --- Professional UI Enhancements --- */
+body{
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  min-height:100vh;
+}
+
+h2{
+  color:#3b2f63;
+}
+
+.card{
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+#loginBox{
+  max-width:360px;
+  margin:60px auto;
+  text-align:center;
+  background:linear-gradient(135deg,#ffffff,#f4f6ff);
+}
+
+#loginBox h2{
+  margin-bottom:15px;
+  color:#4b3cc4;
+}
+
+#loginBox input{
+  width:90%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+#loginBox button{
+  width:95%;
+  padding:10px;
+  margin-top:10px;
+  border:none;
+  border-radius:6px;
+  background:linear-gradient(135deg,#6b73ff,#000dff);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+#loginBox button:hover{
+  opacity:0.9;
+}
+
+button{
+  background:linear-gradient(135deg,#42e695,#3bb2b8);
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  padding:8px 12px;
+  cursor:pointer;
+}
+
+button:hover{opacity:0.9}
+
+#report, #materialsSection, #aiProcesses, #logicFlow{
+  background:#ffffffdd;
+  padding:15px;
+  border-radius:10px;
+  margin-top:15px;
+}
+
+
+.hidden{display:none!important;}
+
+#wizardBar{display:flex;gap:10px;margin-bottom:15px}
+#wizardBar .step{flex:1;padding:8px;border-radius:6px;text-align:center;background:#ddd;font-weight:bold;transition:0.3s}
+#wizardBar .step.active{background:#6c7cff;color:white}
+.fade{transition:opacity .5s ease}
+
+/* ===== Modern UI Upgrade ===== */
+
+body{
+  background: linear-gradient(135deg,#f8fafc,#eef2ff);
+  font-family: "Inter", system-ui, Arial;
+}
+
+.card{
+  border-radius:16px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.08);
+  border:1px solid #e5e7eb;
+}
+
+input,select,button{
+  border-radius:10px;
+  padding:10px 12px;
+  border:1px solid #d1d5db;
+  transition:0.25s;
+}
+
+input:focus,select:focus{
+  outline:none;
+  border-color:#6366f1;
+  box-shadow:0 0 0 3px rgba(99,102,241,0.15);
+}
+
+button{
+  background:linear-gradient(135deg,#6366f1,#4f46e5);
+  color:white;
+  font-weight:600;
+}
+
+button:hover{
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(99,102,241,0.35);
+}
+
+#wizardBar{
+  background:white;
+  padding:12px;
+  border-radius:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+#wizardBar .step{
+  background:#e5e7eb;
+}
+
+#wizardBar .step.active{
+  background:linear-gradient(135deg,#6366f1,#4f46e5);
+}
+
+/* Dashboard */
+
+.project-card{
+  transition:.3s;
+}
+
+.project-card:hover{
+  transform:translateY(-5px) scale(1.01);
+}
+
+.nav-btn{
+  margin-bottom:15px;
+  background:#0ea5e9;
+}
+
+/* Tables */
+
+table{
+  border-radius:12px;
+  overflow:hidden;
+}
+
+th{
+  background:#6366f1;
+  color:white;
+}
+
+td,th{
+  padding:10px;
+}
+

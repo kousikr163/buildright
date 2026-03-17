@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>BuildRight Ultimate</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<div class="auth-page login-bg">
+<div class="auth-left">
+  <div id="wizardBar">
+  <div class="step active">1. Info</div>
+  <div class="step">2. Rooms</div>
+  <div class="step">3. Details</div>
+  <div class="step">4. Final</div>
+</div>
+<div class="auth-right">
+  <div class="auth-visual">
+    <h1>BuildRight</h1>
+    <p>
+      Plan, track, and deliver construction projects with precision.
+      Designed for architects, engineers, and builders.
+    </p>
+  </div>
+</div>
+</div>
+
+
+<div id="loginBox" class="card">
+<h2>Login</h2>
+<input id="user" placeholder="Username">
+<input id="pass" placeholder="Password" type="password">
+<button onclick="loginWithGoogle()">Login with Google / Apple ID</button>
+<button onclick="login()">Login</button>
+<a href="signup.html">Sign up</a>
+</div>
+
+<div id="app" style="display:none">
+<h1>BuildRight – Ultimate Construction Advisor</h1>
+
+<label>Language:</label>
+<select id="lang" onchange="setLanguage()">
+<option value="en">English</option>
+<option value="hi">हिंदी</option>
+<option value="kn">ಕನ್ನಡ</option>
+<option value="ta">தமிழ்</option>
+<option value="te">తెలుగు</option>
+</select>
+
+<div class="form">
+<input id="area" placeholder="Area (sqft)"> <input id="locationInput" placeholder="Location (city/place)">
+<input id="budget" placeholder="Budget">
+<select id="region">
+  <option value="urban">Urban</option>
+  <option value="semi-urban">Semi-Urban</option>
+  <option value="rural">Rural</option>
+</select>
+
+<button id="roomsNavBtn" style="display:none;" onclick="goToRooms()">
+  Choose Number of Rooms
+</button>
+<input id="custom1" placeholder="Custom field 1">
+<input id="custom2" placeholder="Custom field 2">
+<div class="roomBox hidden">
+  <b>Rooms</b>
+
+  <div class="roomRow">Bedroom <button onclick="dec('bed')">-</button> <span id="bed">1</span> <button onclick="inc('bed')">+</button></div>
+  <div class="roomRow">Bathroom <button onclick="dec('bath')">-</button> <span id="bath">1</span> <button onclick="inc('bath')">+</button></div>
+  <div class="roomRow">Kitchen <button onclick="dec('kit')">-</button> <span id="kit">1</span> <button onclick="inc('kit')">+</button></div>
+  <div class="roomRow">Living room <button onclick="dec('liv')">-</button> <span id="liv">1</span> <button onclick="inc('liv')">+</button></div>
+
+  <div class="roomRow">Dining room <button onclick="dec('din')">-</button> <span id="din">1</span> <button onclick="inc('din')">+</button></div>
+  <div class="roomRow">Entry <button onclick="dec('ent')">-</button> <span id="ent">0</span> <button onclick="inc('ent')">+</button></div>
+  <div class="roomRow">Garage <button onclick="dec('gar')">-</button> <span id="gar">0</span> <button onclick="inc('gar')">+</button></div>
+  <div class="roomRow">Laundry room <button onclick="dec('lau')">-</button> <span id="lau">0</span> <button onclick="inc('lau')">+</button></div>
+</div>
+
+
+<button id="genBtn" onclick="generate()">Generate Plan</button>
+<button onclick="exportPDF()">Export PDF</button>
+<button onclick="exportExcel()">Export Excel</button>
+</div>
+<h2>Location Map</h2>
+<iframe id="mapFrame" class="hidden" width="100%" height="250" style="border:0"></iframe>
+
+<div id="report"></div>
+<div id="materialsSection"></div>
+
+<h2>AI Processes Considered</h2>
+<div id="aiProcesses" class="card"></div>
+
+
+<h2>Architecture + Civil + Electrical Planning Flow</h2>
+<div id="logicFlow" class="card"></div>
+<div id="roomCostSection"></div>
+
+<h2>Planning Diagrams</h2>
+<div class="card">
+  <img id="flowImg" style="width:100%;max-width:800px;border:1px solid #ccc;background:#fff"/>
+</div>
+
+
+<h2>Interactive Floor Plan Generator</h2>
+<div id="floorPlanImg"></div>
+
+
+<h2>Parallel Flowcharts</h2>
+<div id="flowcharts" class="card"></div>
+
+<h2>Go-To-Market Strategy</h2>
+<div id="gtmStrategy" class="card"></div>
+
+<h2>Unit Economics & Scalability</h2>
+<div id="economics" class="card"></div>
+
+
+<h2>AI Output Summary (Dynamic)</h2>
+<div id="aiOutputSummary" class="card"></div>
+
+<h2>Revenue Model</h2>
+
+<div id="revenueModel" class="card"></div>
+
+<h2>Contractors</h2>
+<div id="contractorSection" class="hidden"></div>
+<div style="margin-top:20px;text-align:center;">
+  <button id="finishBtn" onclick="finishSelection()" disabled>
+    Finish Selection
+  </button>
+</div>
+
+
+<div id="finalSummary" class="hidden" class="card" style="margin-top:20px; display:none;"></div>
+
+
+<h2>Admin Analytics Panel</h2>
+<div id="adminPanel" class="card"></div>
+
+
+
+<div style="margin:40px 0;text-align:center;">
+  <button onclick="saveProject()" class="dashboard-btn">
+    Save Project
+  </button>
+</div>
+</div>
+
+<script src="app.js"></script>
+
+<script>
+let stepUI=1;
+function goToRooms(){
+  const room = document.querySelector('.roomBox');
+  if(room) room.classList.remove('hidden');
+  stepUI = 2;
+  setStep(2);
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+ const room=document.querySelector('.roomBox');
+ if(room) room.classList.add('hidden');
+});
+
+const originalGenerate = generate;
+generate = function(){
+  if(stepUI===1){
+    const room=document.querySelector('.roomBox');
+    if(room) room.classList.remove('hidden');
+    alert("Now configure number of rooms, then click Generate again.");
+    stepUI=2;
+    return;
+  }
+  originalGenerate();
+}
+
+const originalFinish = finishSelection;
+finishSelection = function(){
+  originalFinish();
+  ["mapFrame","chart","chart2","finalSummary"].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.classList.remove("hidden");
+  });
+}
+</script>
+
+<script>
+function setStep(n){
+ document.querySelectorAll('#wizardBar .step').forEach((s,i)=>{
+   s.classList.toggle('active', i===n-1);
+ });
+}
+
+function validateInitial(){
+ return area.value && locationInput.value && budget.value;
+}
+
+const genBtn=document.getElementById("genBtn");
+const roomsBtn = document.getElementById("roomsNavBtn");
+
+setInterval(()=>{
+  if(stepUI === 1){
+    const valid = validateInitial();
+    genBtn.disabled = !valid;
+
+    if(roomsBtn){
+      roomsBtn.style.display = valid ? "inline-block" : "none";
+    }
+  }
+},500);
+
+
+const oldGen = generate;
+generate = function(){
+  if(stepUI === 1 && !validateInitial()){
+    alert("Please fill Area, Location and Budget first.");
+    return;
+  }
+
+  // ✅ SHOW MAP IMMEDIATELY ON GENERATE
+  showLocationMap();
+
+  if(stepUI === 1){
+    setStep(2);
+  }
+  if(stepUI === 2){
+    setStep(3);
+    stepUI = 3;
+  }
+
+  const contractorBox = document.getElementById("contractorSection");
+  if(contractorBox) contractorBox.classList.remove("hidden");
+
+  oldGen();
+}
+
+const oldFinish=finishSelection;
+finishSelection=function(){
+ oldFinish();
+ setStep(4);
+
+
+}
+</script>
+<script>
+function showLocationMap(){
+  const loc = document.getElementById("locationInput")?.value;
+  const map = document.getElementById("mapFrame");
+
+  if(!loc || !map) return;
+
+  map.src =
+    "https://www.google.com/maps?q=" +
+    encodeURIComponent(loc) +
+    "&output=embed";
+
+  map.classList.remove("hidden");
+}
+</script>
+<div class="dashboard-links">
+  <button class="dash-btn" onclick="openDashboard()">Open Dashboard</button>
+  <button class="dash-btn secondary" onclick="openSavedProjects()">Saved Projects</button>
+</div>
+
+<!-- BUILDRIGHT CHAT WIDGET -->
+<style>
+#br-chat-btn{position:fixed;bottom:20px;right:20px;background:rgb(28, 68, 198);color:#fff;padding:14px 18px;border-radius:50%;cursor:pointer;z-index:9999;}
+#br-chat-box{position:fixed;bottom:90px;right:20px;width:320px;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.15);display:none;flex-direction:column;z-index:9999;font-family:Segoe UI,sans-serif;}
+#br-chat-header{background:#166534;color:#fff;padding:12px 16px;font-weight:600;border-radius:12px 12px 0 0;}
+#br-chat-body{padding:12px;height:220px;overflow-y:auto;font-size:14px;}
+#br-chat-input{display:flex;border-top:1px solid #eee;}
+#br-chat-input input{flex:1;border:none;padding:10px;}
+#br-chat-input button{border:none;background:#166534;color:#fff;padding:10px 14px;cursor:pointer;}
+.br-msg{margin-bottom:10px;}
+.br-bot{color:#166534;font-weight:600;}
+.br-user{text-align:right;}
+.br-link{color:#166534;text-decoration:underline;cursor:pointer;}
+/* ===== AUTH PAGE LAYOUT ===== */
+/* Background ONLY for login page */
+.auth-page{
+  min-height:100vh;
+  display:flex;
+}
+
+.auth-page.login-bg{
+  background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("https://images.unsplash.com/photo-1503387762-592deb58ef4e");
+  background-size:cover;
+  background-position:center;
+}
+/* LEFT: Login + Wizard */
+.auth-left{
+  flex:1;
+  padding:80px 60px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  backdrop-filter:blur(6px);
+  animation:slideInLeft 0.8s ease forwards;
+}
+
+/* Make login card cleaner */
+#loginBox{
+  max-width:360px;
+  background:white;
+  padding:30px;
+  border-radius:14px;
+  box-shadow:0 25px 50px rgba(0,0,0,0.25);
+}
+
+/* RIGHT: Visual panel */
+.auth-right{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+}
+
+.auth-visual{
+  max-width:420px;
+  animation:fadeUp 1s ease forwards;
+}
+
+.auth-visual h1{
+  font-size:48px;
+  margin-bottom:20px;
+}
+
+.auth-visual p{
+  font-size:18px;
+  line-height:1.6;
+  color:#e5e7eb;
+}
+
+/* Animations */
+@keyframes slideInLeft{
+  from{opacity:0;transform:translateX(-40px);}
+  to{opacity:1;transform:translateX(0);}
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* Mobile */
+@media(max-width:900px){
+  .auth-page{flex-direction:column;}
+  .auth-right{display:none;}
+
+.dashboard-links{
+  position:absolute;
+  top:20px;
+  right:30px;
+  display:flex;
+  gap:12px;
+}
+
+.dash-btn{
+  background:#4f46e5;
+  color:white;
+  border:none;
+  padding:10px 16px;
+  border-radius:10px;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(79,70,229,0.35);
+  transition:all 0.25s ease;
+}
+
+.dash-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 24px rgba(79,70,229,0.45);
+}
+
+.dash-btn.secondary{
+  background:#e0e7ff;
+  color:#3730a3;
+  box-shadow:none;
+}
+
+.dash-btn.secondary:hover{
+  background:#c7d2fe;
+}}
+</style>
+
+<div id="br-chat-btn">💬</div>
+<div id="br-chat-box">
+  <div id="br-chat-header">Contractor Assistant</div>
+  <div id="br-chat-body">
+    <div class="br-msg br-bot">Hi! Tell me what you need help with.</div>
+  </div>
+  <div id="br-chat-input">
+    <input id="br-user-input" placeholder="Type your requirement..." />
+    <button onclick="brSend()">Send</button>
+  </div>
+</div>
+
+<script>
+const chatBtn=document.getElementById("br-chat-btn");
+const chatBox=document.getElementById("br-chat-box");
+const chatBody=document.getElementById("br-chat-body");
+
+chatBtn.onclick=()=>{chatBox.style.display=chatBox.style.display==="flex"?"none":"flex";};
+
+function brSend(){
+ const input=document.getElementById("br-user-input");
+ const msg=input.value.trim();
+ if(!msg)return;
+ chatBody.innerHTML+=`<div class='br-msg br-user'>${msg}</div>`;
+ input.value="";
+ let link="General Contractor";
+ if(msg.toLowerCase().includes("residential")) link="Residential Contractor";
+ if(msg.toLowerCase().includes("commercial")) link="Commercial Contractor";
+ if(msg.toLowerCase().includes("budget")) link="Budget Contractor";
+ if(msg.toLowerCase().includes("premium")) link="Premium Contractor";
+ setTimeout(()=>{
+   chatBody.innerHTML+=`<div class='br-msg br-bot'>Redirecting you to <span class='br-link'>${link}</span></div>`;
+   chatBody.scrollTop=chatBody.scrollHeight;
+ },500);
+}
+function onLoginSuccess(){
+  document.querySelector(".auth-page")?.classList.remove("login-bg");
+}
+</script>
+
+</div>
+<div id="savedProjectsModal" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  z-index:9999;
+  align-items:center;
+  justify-content:center;
+">
+  <div style="
+    background:white;
+    width:500px;
+    max-height:70vh;
+    overflow:auto;
+    padding:20px;
+    border-radius:14px;
+  ">
+    <h3>Saved Projects</h3>
+    <div id="savedProjectsList"></div>
+    <br>
+    <button class="dash-btn secondary" onclick="closeSavedProjects()">Close</button>
+  </div>
+</div>
+<script>
+  function openSavedProjects(){
+  const list = document.getElementById("savedProjectsList");
+  const projects = JSON.parse(localStorage.getItem("savedProjects") || "[]");
+
+  if(projects.length === 0){
+    list.innerHTML = "<p>No saved projects yet.</p>";
+  } else {
+    list.innerHTML = projects.map(p => `
+      <div style="padding:10px;border-bottom:1px solid #eee">
+        <strong>${p.location || "Unnamed Project"}</strong><br>
+        Area: ${p.area} sqft<br>
+        Budget: ${p.budget}<br>
+        <small>${p.createdAt}</small>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("savedProjectsModal").style.display = "flex";
+}
+
+function closeSavedProjects(){
+  document.getElementById("savedProjectsModal").style.display = "none";
+}
+
+function openDashboard(){
+  // Go to top of homepage (hero + slideshow)
+  window.location.href = "index.html";
+}
+</script>
+</body>
+
+
+</html>

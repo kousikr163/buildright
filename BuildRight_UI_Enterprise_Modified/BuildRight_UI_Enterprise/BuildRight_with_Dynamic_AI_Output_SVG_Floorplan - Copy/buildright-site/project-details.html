@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Project Details | BuildRight</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:#f8fafc;
+      color:#0f172a;
+    }
+
+    .container{
+      max-width:900px;
+      margin:60px auto;
+      background:white;
+      padding:40px;
+      border-radius:16px;
+      box-shadow:0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    h1{
+      margin-bottom:20px;
+    }
+
+    p{
+      line-height:1.7;
+      color:#475569;
+    }
+
+    .back{
+      display:inline-block;
+      margin-top:30px;
+      color:#4f46e5;
+      text-decoration:none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1 id="title">Project</h1>
+
+  <p>
+    This project demonstrates how BuildRight is used to plan,
+    manage resources, track milestones, and ensure timely delivery
+    with full transparency.
+  </p>
+
+  <p>
+    Project details such as scope, budget tracking, team coordination,
+    and progress monitoring are handled seamlessly within the platform.
+  </p>
+
+  <a href="projects.html" class="back">← Back to Projects</a>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+const titles = {
+  1:"Residential Villa – Bangalore",
+  2:"Commercial Complex – Mumbai",
+  3:"Apartment Tower – Pune",
+  4:"IT Park – Hyderabad",
+  5:"Shopping Mall – Delhi",
+  6:"Hospital Building – Chennai",
+  7:"School Campus – Mysore",
+  8:"Warehouse – Hosur",
+  9:"Hotel – Goa",
+  10:"Township – Coimbatore"
+};
+
+document.getElementById("title").innerText = titles[id] || "Project Details";
+</script>
+
+</body>
+</html>
